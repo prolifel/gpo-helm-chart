@@ -2,11 +2,11 @@
 # Images are built by .github/workflows/ci.yml and pushed to the registry below.
 
 image:
-  registry: registry.example.com
+  registry: cr.prolifel.com
   namespace: gpo-apps
   # Image tag is the git tag CI built from (e.g. v0.6.0). Empty falls back to
   # v<Chart appVersion>; neither the app images nor this chart publish `latest`.
-  tag: ""
+  tag: "v1.0.0"
   pullPolicy: IfNotPresent
 imagePullSecrets: []
 
@@ -65,7 +65,7 @@ db:
     limits: { cpu: "1", memory: 1Gi }
 
 service:
-  type: ClusterIP
+  type: LoadBalancer
 
 # Extra annotations/labels for the pods (e.g. for a mesh or monitoring).
 podAnnotations: {}
