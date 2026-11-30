@@ -3,6 +3,25 @@
 Deploys the GPO Apps stack: the Go API, the nginx SPA, and a single-replica
 PostgreSQL StatefulSet.
 
+This chart is also published from the public Helm repository
+[`prolifel/gpo-helm-chart`](https://github.com/prolifel/gpo-helm-chart):
+
+```bash
+helm repo add gpo-apps https://prolifel.github.io/gpo-helm-chart
+helm install gpo-apps gpo-apps/gpo-apps -n gpo-apps --create-namespace
+```
+
+CI in the app repository syncs this directory there on every git tag. `version`
+and `appVersion` must equal the tag (without the leading `v`); the pipeline
+fails the tag build otherwise.
+
+## Releasing
+
+1. Bump `version` and `appVersion` here to the release version (e.g. `0.6.1`).
+2. Commit and push, then tag the app repo `v0.6.1` and push the tag.
+3. CI builds the images with that tag and copies this chart to
+   `prolifel/gpo-helm-chart`, which publishes it to GitHub Pages.
+
 | Component | Kind | Replicas | Notes |
 | --- | --- | --- | --- |
 | `gpo-api` | Deployment + PVC | `api.replicas` (1) | read-only root fs, `GPOAPPS_HOME=/data` |
@@ -21,9 +40,9 @@ PostgreSQL StatefulSet.
 ```bash
 helm upgrade --install gpo-apps ./deploy/helm/gpo-apps \
   --namespace gpo-apps --create-namespace \
-  --set image.registry=registry.example.com \
+  --set image.registry=cr.prolifel.com \
   --set image.namespace=gpo-apps \
-  --set image.tag=v0.6.0 \
+  --set image.tag=v1.0.0 \
   --set db.auth.password='<strong-password>'
 ```
 

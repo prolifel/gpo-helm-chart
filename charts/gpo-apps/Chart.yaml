@@ -2,5 +2,7 @@ apiVersion: v2
 name: gpo-apps
 description: GPO Apps - endpoint and ORC server coverage dashboard (Go API, nginx SPA, PostgreSQL)
 type: application
-version: 0.1.0
-appVersion: "0.6.0"
+# version/appVersion are the git tag without the leading "v"; CI rejects a tag
+# build when these do not match (see .github/workflows/ci.yml chart job).
+version: 1.0.0
+appVersion: "1.0.0"

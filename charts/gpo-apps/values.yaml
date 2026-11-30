@@ -4,7 +4,7 @@
 image:
   registry: cr.prolifel.com
   namespace: gpo-apps
-  # Image tag is the git tag CI built from (e.g. v0.6.0). Empty falls back to
+  # Image tag is the git tag CI built from (e.g. v1.0.0). Empty falls back to
   # v<Chart appVersion>; neither the app images nor this chart publish `latest`.
   tag: "v1.0.0"
   pullPolicy: IfNotPresent
