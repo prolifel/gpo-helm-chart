@@ -55,7 +55,11 @@ jobs:
       - name: publish to gh-pages
         run: |
           set -euo pipefail
-          git worktree add -f pages-out gh-pages 2>/dev/null || git worktree add -f --orphan pages-out gh-pages
+          if git show-ref --verify --quiet refs/remotes/origin/gh-pages; then
+            git worktree add -f pages-out origin/gh-pages
+          else
+            git worktree add -f --orphan pages-out
+          fi
           find pages-out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -f public/* pages-out/
           cd pages-out
