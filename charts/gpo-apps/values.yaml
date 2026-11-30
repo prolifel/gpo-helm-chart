@@ -6,9 +6,10 @@ image:
   namespace: gpo-apps
   # Image tag is the git tag CI built from (e.g. v1.0.0). Empty falls back to
   # v<Chart appVersion>; neither the app images nor this chart publish `latest`.
-  tag: "v1.0.3"
+  tag: "v1.0.4"
   pullPolicy: IfNotPresent
-imagePullSecrets: ["cr"]
+imagePullSecrets:
+  - name: cr
 
 nameOverride: ""
 fullnameOverride: ""
