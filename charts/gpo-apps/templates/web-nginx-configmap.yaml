@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "gpo-apps.webName" . }}-nginx
+  labels:
+    {{- include "gpo-apps.componentLabels" (dict "root" . "component" "web") | nindent 4 }}
+data:
+  # Mirrors deploy/nginx.conf but points /api and /healthz at the release's
+  # API Service instead of the compose service name.
+  default.conf: |
+    server {
+        listen {{ .Values.web.port }};
+        server_name _;
+        root /usr/share/nginx/html;
+        index index.html;
+
+        location /api/ {
+            proxy_pass http://{{ include "gpo-apps.apiName" . }}:{{ .Values.api.port }};
+            proxy_http_version 1.1;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
+            proxy_read_timeout 300s;
+            proxy_request_buffering off;
+        }
+
+        location = /healthz {
+            proxy_pass http://{{ include "gpo-apps.apiName" . }}:{{ .Values.api.port }};
+        }
+
+        location / {
+            try_files $uri $uri/ /index.html;
+        }
+    }

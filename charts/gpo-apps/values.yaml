@@ -1,0 +1,75 @@
+# Default values for gpo-apps.
+# Images are built by .github/workflows/ci.yml and pushed to the registry below.
+
+image:
+  registry: registry.example.com
+  namespace: gpo-apps
+  # Image tag is the git tag CI built from (e.g. v0.6.0). Empty falls back to
+  # v<Chart appVersion>; neither the app images nor this chart publish `latest`.
+  tag: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+# GPOAPPS_HOME inside the API container (uploads, staging, logs, LDAP config).
+# This directory is backed by a PersistentVolumeClaim.
+api:
+  # The API uses a ReadWriteOnce PVC for GPOAPPS_HOME; keep replicas at 1
+  # unless the storage class supports ReadWriteMany.
+  replicas: 1
+  port: 8088
+  env:
+    # No local password fallback: login goes through LDAP/AD only.
+    GPOAPPS_ALLOW_LOCAL_LOGIN: ""
+    # "1" enables the scheduled S1/Intune synchronisation loop.
+    GPOAPPS_SCHEDULER: "0"
+    GPOAPPS_S1_BASE_URL: ""
+  extraEnv: []
+  # Example: a Secret holding GPOAPPS_S1_API_TOKEN and GPOAPPS_ENTRA_CLIENT_SECRET.
+  extraEnvFrom: []
+  # extraEnvFrom:
+  #   - secretRef:
+  #       name: gpo-apps-secrets
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: "1", memory: 1Gi }
+  persistence:
+    size: 5Gi
+    storageClass: ""
+    accessModes: [ReadWriteOnce]
+
+web:
+  replicas: 2
+  port: 8080
+  resources:
+    requests: { cpu: 50m, memory: 64Mi }
+    limits: { cpu: 500m, memory: 256Mi }
+
+# Single-replica PostgreSQL StatefulSet. The API applies migrations/001_init.sql
+# on every start, so no separate migration Job is needed.
+db:
+  image: postgres:16-alpine
+  auth:
+    username: gpo
+    password: gpo
+    database: gpo
+    # Use a pre-created Secret with a `password` key instead of `password`.
+    existingSecret: ""
+  persistence:
+    size: 10Gi
+    storageClass: ""
+  resources:
+    requests: { cpu: 100m, memory: 256Mi }
+    limits: { cpu: "1", memory: 1Gi }
+
+service:
+  type: ClusterIP
+
+# Extra annotations/labels for the pods (e.g. for a mesh or monitoring).
+podAnnotations: {}
+podLabels: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}

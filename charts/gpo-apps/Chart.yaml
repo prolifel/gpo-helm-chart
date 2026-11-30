@@ -1,0 +1,6 @@
+apiVersion: v2
+name: gpo-apps
+description: GPO Apps - endpoint and ORC server coverage dashboard (Go API, nginx SPA, PostgreSQL)
+type: application
+version: 0.1.0
+appVersion: "0.6.0"

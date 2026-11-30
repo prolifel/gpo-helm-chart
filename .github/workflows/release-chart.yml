@@ -1,0 +1,42 @@
+name: release-chart
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - charts/**
+      - .github/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: release-chart
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+
+      - name: lint
+        run: helm lint charts/gpo-apps
+
+      - name: package
+        run: |
+          mkdir -p .cr-release-packages
+          helm package charts/gpo-apps --destination .cr-release-packages
+
+      # Publishes the packaged chart and updates index.yaml in gh-pages.
+      - uses: helm/chart-releaser-action@v1.7.0
+        with:
+          charts_dir: charts
+          pages_branch: gh-pages
+          skip_existing: true
+        env:
+          CR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
