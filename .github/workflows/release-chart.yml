@@ -5,38 +5,66 @@ on:
     branches: [main]
     paths:
       - charts/**
-      - .github/**
+      - .github/workflows/release-chart.yml
   workflow_dispatch:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: release-chart
   cancel-in-progress: false
+
+env:
+  CHART_DIR: charts/gpo-apps
+  PAGES_URL: https://prolifel.github.io/gpo-helm-chart
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - uses: azure/setup-helm@v4
 
       - name: lint
-        run: helm lint charts/gpo-apps
+        run: helm lint "$CHART_DIR"
 
-      - name: package
+      # Rebuilds the Pages tree from the published gh-pages content plus the
+      # chart in this commit, so older versions stay downloadable.
+      - name: build repository
         run: |
-          mkdir -p .cr-release-packages
-          helm package charts/gpo-apps --destination .cr-release-packages
+          set -euo pipefail
+          chart=$(basename "$CHART_DIR")
+          version=$(helm show chart "$CHART_DIR" | awk '/^version:/{print $2}')
+          echo "chart=$chart version=$version" >> "$GITHUB_ENV"
 
-      # Publishes the packaged chart and updates index.yaml in gh-pages.
-      - uses: helm/chart-releaser-action@v1.7.0
-        with:
-          charts_dir: charts
-          pages_branch: gh-pages
-          skip_existing: true
-        env:
-          CR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          mkdir -p public
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git worktree add -f pages-src origin/gh-pages
+            cp -f pages-src/*.tgz public/ 2>/dev/null || true
+            git worktree remove --force pages-src
+          fi
+
+          rm -f "public/$chart-$version.tgz"
+          helm package "$CHART_DIR" --destination public
+          helm repo index public --url "$PAGES_URL"
+
+      - name: publish to gh-pages
+        run: |
+          set -euo pipefail
+          git worktree add -f pages-out gh-pages 2>/dev/null || git worktree add -f --orphan pages-out gh-pages
+          find pages-out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -f public/* pages-out/
+          cd pages-out
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes to publish"
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "release $chart $version"
+          git push origin HEAD:gh-pages
