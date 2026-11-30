@@ -2,8 +2,19 @@ apiVersion: v1
 entries:
   gpo-apps:
   - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-11-30T10:02:03.091231984Z"
+    description: GPO Apps - endpoint and ORC server coverage dashboard (Go API, nginx
+      SPA, PostgreSQL)
+    digest: fbe01bd314661b1faf10dd585bab0394b7e0d27986c5d973ea91e0fbc95a4f4b
+    name: gpo-apps
+    type: application
+    urls:
+    - https://prolifel.github.io/gpo-helm-chart/gpo-apps-1.0.0.tgz
+    version: 1.0.0
+  - apiVersion: v2
     appVersion: 0.6.0
-    created: "2026-11-30T09:56:25.587844523Z"
+    created: "2026-11-30T10:02:03.090864739Z"
     description: GPO Apps - endpoint and ORC server coverage dashboard (Go API, nginx
       SPA, PostgreSQL)
     digest: e3ca19b530a95c7b09c0213e5ca04501a44089c304a6725551de57c8b8c96513
@@ -12,4 +23,4 @@ entries:
     urls:
     - https://prolifel.github.io/gpo-helm-chart/gpo-apps-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-30T09:56:25.587175105Z"
+generated: "2026-11-30T10:02:03.090364357Z"
