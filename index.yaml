@@ -2,8 +2,19 @@ apiVersion: v1
 entries:
   gpo-apps:
   - apiVersion: v2
+    appVersion: 1.0.5
+    created: "2026-11-30T10:39:52.835020426Z"
+    description: GPO Apps - endpoint and ORC server coverage dashboard (Go API, nginx
+      SPA, PostgreSQL)
+    digest: 6ce2a5d165d9ce47127f4612e01130f94b99a4f1aa40ce0bba1b0830a6612116
+    name: gpo-apps
+    type: application
+    urls:
+    - https://prolifel.github.io/gpo-helm-chart/gpo-apps-1.0.5.tgz
+    version: 1.0.5
+  - apiVersion: v2
     appVersion: 1.0.4
-    created: "2026-11-30T10:27:49.872495894Z"
+    created: "2026-11-30T10:39:52.834593842Z"
     description: GPO Apps - endpoint and ORC server coverage dashboard (Go API, nginx
       SPA, PostgreSQL)
     digest: ebc01a980f1f0c485e4c8d7d8b1d3f4cbc7a09d4268f0eb15796a271e53c4cb5
@@ -14,7 +25,7 @@ entries:
     version: 1.0.4
   - apiVersion: v2
     appVersion: 1.0.3
-    created: "2026-11-30T10:27:49.872187046Z"
+    created: "2026-11-30T10:39:52.834117624Z"
     description: GPO Apps - endpoint and ORC server coverage dashboard (Go API, nginx
       SPA, PostgreSQL)
     digest: 13c57c8a11e1550943824655ea840035705b861ce20d2ee2224e0b8233468b9f
@@ -25,7 +36,7 @@ entries:
     version: 1.0.3
   - apiVersion: v2
     appVersion: 1.0.2
-    created: "2026-11-30T10:27:49.871869005Z"
+    created: "2026-11-30T10:39:52.83370175Z"
     description: GPO Apps - endpoint and ORC server coverage dashboard (Go API, nginx
       SPA, PostgreSQL)
     digest: d757696e2174d21fb65573843e4119fabeda5ba59b01f34f79b773b45272054b
@@ -36,7 +47,7 @@ entries:
     version: 1.0.2
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-11-30T10:27:49.871513428Z"
+    created: "2026-11-30T10:39:52.833235982Z"
     description: GPO Apps - endpoint and ORC server coverage dashboard (Go API, nginx
       SPA, PostgreSQL)
     digest: fbe01bd314661b1faf10dd585bab0394b7e0d27986c5d973ea91e0fbc95a4f4b
@@ -47,7 +58,7 @@ entries:
     version: 1.0.0
   - apiVersion: v2
     appVersion: 0.6.0
-    created: "2026-11-30T10:27:49.871159033Z"
+    created: "2026-11-30T10:39:52.832774392Z"
     description: GPO Apps - endpoint and ORC server coverage dashboard (Go API, nginx
       SPA, PostgreSQL)
     digest: e3ca19b530a95c7b09c0213e5ca04501a44089c304a6725551de57c8b8c96513
@@ -56,4 +67,4 @@ entries:
     urls:
     - https://prolifel.github.io/gpo-helm-chart/gpo-apps-0.1.0.tgz
     version: 0.1.0
-generated: "2026-11-30T10:27:49.870623149Z"
+generated: "2026-11-30T10:39:52.832087236Z"
